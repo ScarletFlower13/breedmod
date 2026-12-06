@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "breedmod",
+  "version": "${version}",
+  "name": "BreedMod",
+  "description": "Command based Cobblemon breeding with a chest GUI, mainline inheritance rules and walk-to-hatch eggs.",
+  "authors": [
+    "breedmod"
+  ],
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "com.example.breedmod.BreedMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21.1",
+    "cobblemon": ">=1.8.0"
+  }
+}

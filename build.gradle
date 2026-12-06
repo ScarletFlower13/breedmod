@@ -1,0 +1,48 @@
+plugins {
+    id 'fabric-loom' version '1.7-SNAPSHOT'
+}
+
+version = '0.1.0'
+group = 'com.example'
+
+base {
+    archivesName = 'breedmod'
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+    maven {
+        name = 'ImpactDev'
+        url = 'https://maven.impactdev.net/repository/development/'
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:1.21.1"
+    mappings "net.fabricmc:yarn:1.21.1+build.3:v2"
+    modImplementation "net.fabricmc:fabric-loader:0.16.5"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.102.0+1.21.1"
+
+    // Cobblemon：从 ImpactDev 官方 maven 拉取（GitHub Actions 用这条）
+    modImplementation "com.cobblemon:fabric:1.8.4+1.21.1"
+
+    // 如果上面的坐标拉不到，改成用本地 jar（把文件放进 libs/）：
+    // modImplementation files('libs/cobblemon-fabric-1.8.4+1.21.1.jar')
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
