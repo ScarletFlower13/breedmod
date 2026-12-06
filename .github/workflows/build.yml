@@ -23,7 +23,7 @@ jobs:
           gradle-version: '8.10'
 
       - name: Unzip project
-        run: unzip -o breedmod-serveronly-v2.zip -d project
+        run: unzip -o breedmod-v3.zip -d project
 
       - name: Show memory
         run: |
