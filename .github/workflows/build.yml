@@ -25,9 +25,14 @@ jobs:
       - name: Unzip project
         run: unzip -o breedmod-stage1-github.zip -d project
 
+      - name: Show memory
+        run: |
+          echo "org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g" >> project/gradle.properties
+          cat project/gradle.properties
+
       - name: Build
         working-directory: project
-        run: gradle build --no-daemon --stacktrace
+        run: gradle build --no-daemon --stacktrace -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g"
 
       - name: Upload jar
         uses: actions/upload-artifact@v4
