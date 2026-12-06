@@ -23,10 +23,7 @@ jobs:
           gradle-version: '8.10'
 
       - name: Unzip project
-        run: |
-          ZIP=$(ls -t *.zip | head -1)
-          echo "Using $ZIP"
-          unzip -o "$ZIP" -d project
+        run: unzip -o breedmod-serveronly-v2.zip -d project
 
       - name: Show memory
         run: |
